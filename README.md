@@ -42,7 +42,7 @@ named below and install both in one command, which is what the CI jobs do (`pip 
 
 ```
 git clone https://github.com/wking53214/WARDEN
-git -C WARDEN checkout a0a8e36d8d672fe3f7f5be12445a18dd343e0ac0
+git -C WARDEN checkout 74082ab76fdbe59d996a99225e0031ccb2c4ad25
 pip install -e . ./WARDEN
 pip check
 ```
@@ -56,7 +56,7 @@ against the installed 3.0.0 with no change to the Watcher's code. Checked 2026-1
 https://github.com/wking53214/CNS.
 
 CI runs the end-to-end job and the co-install job against Warden 1.0.0 (tagged v1.0.0) at commit
-`a0a8e36d8d672fe3f7f5be12445a18dd343e0ac0` (the tested set; it may be one or more
+`74082ab76fdbe59d996a99225e0031ccb2c4ad25` (the tested set; it may be one or more
 commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). That Warden commit pins the same CNS (`v4.2.0`, `670246f`), so both jobs
 install the Watcher and Warden together with full dependency resolution, then run `pip check`; exactly one CNS is
 installed, the pinned one. To bump Warden, change the commit in both jobs of
