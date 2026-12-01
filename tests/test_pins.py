@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PIN = re.compile(r"cns @ git\+https://github\.com/wking53214/CNS\.git@(v\d+\.\d+\.\d+)\"\]")
-#: The commit the tag v4.3.0 points at (a lightweight tag; git ls-remote ... 'refs/tags/v4.3.0').
+#: The commit the tag v4.4.0 points at (a lightweight tag; git ls-remote ... 'refs/tags/v4.4.0').
 #: The installed CNS must be this commit.
-CNS_COMMIT = "3f033c3d4dbefefdc8e1517696466de8cc7932f5"
+CNS_COMMIT = "3c3321710eba7549bd13ee4c7e227399e4021722"
 
 
 def _declared() -> tuple[str, str]:
@@ -23,10 +23,10 @@ def _declared() -> tuple[str, str]:
 
 def test_cns_is_pinned_by_its_release_tag():
     sha, tag = _declared()
-    assert tag == "v4.3.0" and len(sha) == 40
-    assert sha == "3f033c3d4dbefefdc8e1517696466de8cc7932f5"
+    assert tag == "v4.4.0" and len(sha) == 40
+    assert sha == "3c3321710eba7549bd13ee4c7e227399e4021722"
     deps = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
-    assert "cns @ git+https://github.com/wking53214/CNS.git@v4.3.0" in deps
+    assert "cns @ git+https://github.com/wking53214/CNS.git@v4.4.0" in deps
 
 
 def test_the_installed_cns_is_the_pinned_one():
@@ -54,7 +54,7 @@ def test_every_ci_job_that_checks_out_warden_uses_one_full_commit_that_the_readm
 
 
 #: The tested Warden: Warden 1.0.0, tagged v1.0.0 (its warden/__init__.py says so here). Bump with the workflow.
-WARDEN_PIN = "74082ab76fdbe59d996a99225e0031ccb2c4ad25"
+WARDEN_PIN = "6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576"
 WARDEN_VERSION = "1.0.0"
 
 
