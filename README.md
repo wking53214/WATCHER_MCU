@@ -1,5 +1,7 @@
 # WATCHER_MCU
 
+Contents: [What this is](#what-this-is) | [Why it exists](#why-it-exists) | [How to install and run](#how-to-install-and-run) | [What it does](#what-it-does) | [Exit codes](#exit-codes) | [Diagnostics](#diagnostics) | [The oath, as code](#the-oath-as-code) | [Role in the authority matrix, and failure behavior](#role-in-the-authority-matrix-and-failure-behavior) | [What it is not](#what-it-is-not) | [How it fits the circuit](#how-it-fits-the-circuit) | [The generic port](#the-generic-port) | [What works](#what-works) | [What does not work / not proven](#what-does-not-work--not-proven) | [Known defects](#known-defects) | [What broke and how it was fixed](#what-broke-and-how-it-was-fixed) | [Self-hosting](#self-hosting) | [Ceilings code cannot fix](#ceilings-code-cannot-fix)
+
 ## WHAT THIS IS
 
 The Watcher reads the JSON record that `warden tagteam` prints at the end of a run and writes a plain-words account of it
