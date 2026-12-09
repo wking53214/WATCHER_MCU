@@ -6,6 +6,8 @@ from . import OATH, __version__
 from .evidence import Evidence, clean
 from .oath import Enforced, cited_ids
 
+UNAUTHENTICATED = "The run record is unauthenticated; its decision and digest were not verified."
+
 
 def render(evidence: Evidence, enforced: Enforced, *, model: str, narrator_used: bool) -> str:
     run = evidence.run
@@ -15,6 +17,8 @@ def render(evidence: Evidence, enforced: Enforced, *, model: str, narrator_used:
         f"Run decision as recorded: **{clean(run.get('decision'))}** [R]. "
         f"Written by {'the model ' + model if narrator_used else 'the template (no model)'}, "
         f"Watcher {__version__}.",
+        "",
+        UNAUTHENTICATED,
         "",
     ]
     lines.extend(enforced.kept)
