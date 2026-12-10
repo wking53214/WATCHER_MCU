@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "watcher-mcu"
 dynamic = ["version"]  # one source of truth: watcher.__version__
-description = "The Watcher: an AI entity that sees every run of the circuit and is sworn not to interfere. It narrates Warden's run record for a person; every sentence cites a measurement or is dropped."
+description = "The Watcher: an AI entity, sworn not to interfere, that narrates a Warden run record for a person; every sentence cites a measurement or is dropped."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
