@@ -29,6 +29,6 @@ CNS holds the interoperability contracts. No repository in the circuit modifies 
 the run record through it: `watcher.evidence` imports `cns.run` and refuses any record that is not
 `cns.run/1`. CNS is installed from its git URL, pinned by the release tag `v4.4.0`
 (a lightweight tag that points at the commit `3c3321710eba7549bd13ee4c7e227399e4021722`); installing the Watcher needs access to that repository.
-CI tests the Watcher against Warden 1.0.0 (tagged v1.0.0) at commit `6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576` (the tested
+CI tests the Watcher against Warden 1.0.0 (tagged v1.0.0) at commit `249966e0e30d610f770516cb9dfa4462d9f834ea` (the tested
 set, possibly behind WARDEN's branch head). That Warden commit pins the same CNS (`v4.4.0`, `3c33217`), so CI installs
 the Watcher and Warden together with full dependency resolution and `pip check` is clean.
