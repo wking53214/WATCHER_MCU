@@ -1,0 +1,352 @@
+{
+  "schema": "cns.run/1",
+  "decision": "ACCEPT_UNVERIFIED",
+  "converged": true,
+  "cycles": [
+    {
+      "number": 1,
+      "outcome": "APPLIED",
+      "observed": 0
+    },
+    {
+      "number": 2,
+      "outcome": "NOTHING_TO_PROPOSE",
+      "observed": 0
+    }
+  ],
+  "finished": false,
+  "put_back": true,
+  "held_digest": "1184886d00802813ba82eb92f6b634598829391c8d529ee9fdcbd0f879cfa264",
+  "reason": "Loop converged. No finisher configured. Not measured: assay, ghost, swizzle. Nothing here says those checks would have passed. Judge: ACCEPT (ok).",
+  "notes": [
+    "SWIZZLE proofs NOT RUN: no swizzle_root. The adversary is uncalibrated.",
+    "ASSAY grading NOT RUN: no assay_root. Ghost's accuracy is unchecked.",
+    "ghost_version_unverified: this Ghost prints a bare list of findings and cannot say what it left unmeasured, so a clean result from it is taken as it always was.",
+    "Ghost Tools findings loaded (0), not scanned in this process.",
+    "Rule 7 suite cycle 1 before: 1 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed, 0 xpassed.",
+    "Cycle 1: transformation applied under granted authorization.",
+    "Rule 7 suite cycle 1 after: 1 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed, 0 xpassed.",
+    "SWIZZLE proofs NOT RUN: no swizzle_root. The adversary is uncalibrated.",
+    "Rule 7 suite pass final state, for the Judge: reused the result of pass 2, tree digest 7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4 identical.",
+    "Loop converged. No finisher configured. Not measured: assay, ghost, swizzle. Nothing here says those checks would have passed. Judge: ACCEPT (ok).",
+    "The tree was put back as it was found because the run did not finish accepted.",
+    "The unverified result was saved as 1184886d00802813ba82eb92f6b634598829391c8d529ee9fdcbd0f879cfa264. It stands only if a person grants keep_unverified for that digest on this folder.",
+    "--no-isolation: the seats and the target's test suite ran in Warden's own process with Warden's own rights."
+  ],
+  "observed": [],
+  "reobserved": [],
+  "contract": "1",
+  "released_seats": [],
+  "versions": {
+    "warden": {
+      "version": "1.0.0",
+      "contract": "1",
+      "commit": "8bff0bec0ae9fa9db5166059d95dd480c0bd6069",
+      "dirty": true
+    },
+    "ghost_tools": null,
+    "swizzle": null,
+    "assay": null,
+    "seats": {
+      "drafter": {
+        "spec": "it_seats:Doc",
+        "requires_contract": "1",
+        "version": null,
+        "commit": null,
+        "dirty": null
+      },
+      "finisher": null,
+      "judge": {
+        "spec": "it_seats:Judge",
+        "requires_contract": "1",
+        "version": null,
+        "commit": null,
+        "dirty": null
+      }
+    },
+    "joins": [],
+    "target": {
+      "path": "/tmp/claude-0/-home-user/d0777f1d-fb60-50bd-b23e-15e5d98b98a3/scratchpad/readme/work/wv/gen/proj"
+    }
+  },
+  "swizzle_sound": null,
+  "allow_uncommitted_instruments": false,
+  "unmeasured": [
+    "assay",
+    "ghost",
+    "swizzle"
+  ],
+  "ghost_scan": null,
+  "ghost_baseline": null,
+  "drafter_skipped": [],
+  "informational": [
+    "ghost_version_unverified"
+  ],
+  "verdict": {
+    "decision": "ACCEPT",
+    "reasons": [
+      "ok"
+    ],
+    "judge": "judge"
+  },
+  "claim": {
+    "origin": null,
+    "base_commit": "97b2b5b56260c1587d6d59ea9b0460e8e7e7730a",
+    "base_tree_digest": "82e773504e4197c3f876b3a2ddc15cf8dd7b495a755b6b63d71a316938d22ff3",
+    "claimed_commit": null,
+    "claimed_tree_digest": "7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4",
+    "claimed_subject": null,
+    "claimed_author": null,
+    "claimed_date": null,
+    "diff_sha256": null,
+    "diff_bytes": null,
+    "files": [
+      {
+        "path": "NOTE.md",
+        "status": "M",
+        "before_sha256": "b737e4e05ce6b3df95d7ea9eea0a73ef54653f0e018f59b4f4a76e17d19403f1",
+        "after_sha256": "ce0c741bebfc3f223591473e520a5009c5e2a17e598a447b228f3456740a37d4",
+        "protected": false
+      }
+    ],
+    "actor": "william",
+    "authority": "unverified_claim",
+    "authorization_id": "auth_5b220c332c6f",
+    "scope": "documentation",
+    "transformation_id": "xform_30a1b3817e99",
+    "suite_before": {
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "skip_reasons": [],
+      "pass": 1,
+      "reused_from": null
+    },
+    "suite_after": {
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "skip_reasons": [],
+      "pass": 3,
+      "reused_from": 2
+    },
+    "ghost_before_count": 0,
+    "ghost_after_count": 0,
+    "new_findings": [],
+    "closed_findings": [],
+    "rules_fired": [
+      "ok"
+    ],
+    "judge": {
+      "seat": "it_seats:Judge",
+      "version": null,
+      "commit": null,
+      "verdict": "ACCEPT"
+    },
+    "decision": "ACCEPT_UNVERIFIED",
+    "held_digest": "1184886d00802813ba82eb92f6b634598829391c8d529ee9fdcbd0f879cfa264",
+    "held_tree_digest": "7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4",
+    "participants": [
+      {
+        "name": "warden",
+        "commit": "8bff0bec0ae9fa9db5166059d95dd480c0bd6069",
+        "version": "1.0.0",
+        "dirty": true
+      },
+      {
+        "name": "drafter seat",
+        "commit": null,
+        "version": null,
+        "dirty": null
+      },
+      {
+        "name": "judge seat",
+        "commit": null,
+        "version": null,
+        "dirty": null
+      }
+    ],
+    "finisher_edits": [],
+    "removals": [],
+    "target_tree_digest": "82e773504e4197c3f876b3a2ddc15cf8dd7b495a755b6b63d71a316938d22ff3",
+    "base_matches_parent": null
+  },
+  "evidence": {
+    "target": "/tmp/claude-0/-home-user/d0777f1d-fb60-50bd-b23e-15e5d98b98a3/scratchpad/readme/work/wv/gen/proj",
+    "scope": "documentation",
+    "cycles": [
+      [
+        1,
+        "APPLIED"
+      ],
+      [
+        2,
+        "NOTHING_TO_PROPOSE"
+      ]
+    ],
+    "changed": [
+      [
+        "NOTE.md",
+        "write"
+      ]
+    ],
+    "judging_files_touched": [],
+    "suite_before": {
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "test_outcomes": [
+        [
+          "tests/test_pkg.py::test_value",
+          "passed"
+        ]
+      ],
+      "skip_reasons": []
+    },
+    "suite_after": {
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "test_outcomes": [
+        [
+          "tests/test_pkg.py::test_value",
+          "passed"
+        ]
+      ],
+      "skip_reasons": []
+    },
+    "ghost_before": null,
+    "ghost_after": null,
+    "ghost_severity": null,
+    "claim_test": null,
+    "declined": [],
+    "swizzle_proofs": null,
+    "attacks": null,
+    "unmeasured": [
+      "assay",
+      "ghost",
+      "swizzle"
+    ],
+    "notes": [
+      "SWIZZLE proofs NOT RUN: no swizzle_root. The adversary is uncalibrated.",
+      "ASSAY grading NOT RUN: no assay_root. Ghost's accuracy is unchecked.",
+      "ghost_version_unverified: this Ghost prints a bare list of findings and cannot say what it left unmeasured, so a clean result from it is taken as it always was.",
+      "Ghost Tools findings loaded (0), not scanned in this process.",
+      "Rule 7 suite cycle 1 before: 1 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed, 0 xpassed.",
+      "Cycle 1: transformation applied under granted authorization.",
+      "Rule 7 suite cycle 1 after: 1 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed, 0 xpassed.",
+      "SWIZZLE proofs NOT RUN: no swizzle_root. The adversary is uncalibrated.",
+      "Rule 7 suite pass final state, for the Judge: reused the result of pass 2, tree digest 7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4 identical."
+    ],
+    "assay": null,
+    "ghost_baseline_before": null,
+    "ghost_baseline_after": null,
+    "finisher_ran": false,
+    "edit_sources": [
+      1
+    ]
+  },
+  "suite_passes": [
+    {
+      "pass": 1,
+      "when": "cycle 1 before",
+      "tree_digest": "82e773504e4197c3f876b3a2ddc15cf8dd7b495a755b6b63d71a316938d22ff3",
+      "reused_from": null,
+      "environment": null,
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "test_outcomes": [
+        [
+          "tests/test_pkg.py::test_value",
+          "passed"
+        ]
+      ],
+      "skip_reasons": []
+    },
+    {
+      "pass": 2,
+      "when": "cycle 1 after",
+      "tree_digest": "7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4",
+      "reused_from": null,
+      "environment": null,
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "test_outcomes": [
+        [
+          "tests/test_pkg.py::test_value",
+          "passed"
+        ]
+      ],
+      "skip_reasons": []
+    },
+    {
+      "pass": 3,
+      "when": "final state, for the Judge",
+      "tree_digest": "7651a9f04dea46cabe6b1061a95a7f344312661cecd4d726880cac477e0c2fe4",
+      "reused_from": 2,
+      "ran": true,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "",
+      "xfailed": 0,
+      "xpassed": 0,
+      "exit_code": 0,
+      "failed_ids": [],
+      "test_outcomes": [
+        [
+          "tests/test_pkg.py::test_value",
+          "passed"
+        ]
+      ],
+      "skip_reasons": []
+    }
+  ],
+  "chronicle": null,
+  "record_mac": "hmac-sha256:59bd20c384e7f8d62b9c56ddfbe12b9d7b0e7eae99364320c73aeee11c6cd38a"
+}
