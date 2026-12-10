@@ -7,9 +7,12 @@ from .evidence import Evidence, clean
 from .oath import Enforced, cited_ids
 
 UNAUTHENTICATED = "The run record is unauthenticated; its decision and digest were not verified."
+#: The one line that replaces it when `--verify` was given and the record's MAC matched the key supplied.
+VERIFIED = ("The run record's MAC matched the key supplied, so the record is unchanged since it was signed. "
+            "Whoever holds that key could have signed it.")
 
 
-def render(evidence: Evidence, enforced: Enforced, *, model: str, narrator_used: bool) -> str:
+def render(evidence: Evidence, enforced: Enforced, *, model: str, narrator_used: bool, verified: bool = False) -> str:
     run = evidence.run
     lines = [
         "# The Watcher's account",
@@ -18,7 +21,7 @@ def render(evidence: Evidence, enforced: Enforced, *, model: str, narrator_used:
         f"Written by {'the model ' + model if narrator_used else 'the template (no model)'}, "
         f"Watcher {__version__}.",
         "",
-        UNAUTHENTICATED,
+        VERIFIED if verified else UNAUTHENTICATED,
         "",
     ]
     lines.extend(enforced.kept)
