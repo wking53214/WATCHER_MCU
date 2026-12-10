@@ -142,6 +142,10 @@ the line, and the dropped section says so.
 | 2 | Usage: a record that is missing ("file not found"), unreadable or malformed (not JSON, not `cns.run/1`, a field of the wrong shape), a `--target` that does not exist or is not a folder, an `--out` inside a forbidden folder or on top of the record it reads, an `--out` that exists and is not a regular file, an `--out` whose folder does not exist (unless `--create-out-dir` is given), an `--out` that cannot be written, a bad option, an account that could not be delivered on standard output (it is closed, or a write to it fails, as on a full device). |
 | 3 | No account could be had from a model: no credentials and no `--no-model`, the model could not be reached (connection, timeout, API error, or a response that cannot be decoded as JSON or is not a message) or it declined. Nothing was written. |
 | 4 | The oath dropped every sentence, so there is no account to give. The file is still written and shows what was dropped. |
+| 5 | `--verify` only: the record carries a MAC (`record_mac`) and it does not match the key given, so the record was changed after it was signed or was signed with another key. Nothing was narrated and nothing was written. |
+| 6 | `--verify` only: the record carries no MAC, so nothing about it was verified. The account is still given, with its unauthenticated line. |
+
+Without `--verify` the codes are exactly 0 to 4 as above, and nothing is verified. With `--verify` and a matching MAC they are 0 or 4 as above. A `--verify` key that is missing, empty or unreadable, `--verify` with no key source, and a key option without `--verify` are all exit 2, one line, no traceback.
 
 Delivery on standard output (no `--out`): if the reader goes away (`watcher narrate RECORD | head`, a broken pipe), nothing
 is printed on standard error and the exit code stays the one earned, 0 or 4. If standard output is closed, or a write to

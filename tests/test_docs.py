@@ -17,7 +17,8 @@ def _readme() -> str:
 
 
 def _code_exit_codes() -> set[int]:
-    return {cli.EXIT_OK, cli.EXIT_INTERNAL, cli.EXIT_USAGE, cli.EXIT_NO_MODEL, cli.EXIT_NOTHING_KEPT}
+    return {cli.EXIT_OK, cli.EXIT_INTERNAL, cli.EXIT_USAGE, cli.EXIT_NO_MODEL, cli.EXIT_NOTHING_KEPT,
+            cli.EXIT_BAD_MAC, cli.EXIT_UNAUTHENTICATED}
 
 
 def test_the_readme_exit_code_table_matches_the_code():
