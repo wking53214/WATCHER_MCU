@@ -16,6 +16,13 @@ Exit codes (the README table is tested against this list):
      a message) or it declined. Nothing was written.
   4  the oath dropped every sentence, so there is no account to give (the file still shows what was
      dropped).
+  5  --verify only: the record carries a MAC and it does not match the key (the record was changed after it was
+     signed, or it was signed with another key). Nothing was narrated and nothing was written.
+  6  --verify only: the record carries no MAC, so nothing about it was verified. The account is still given, with
+     its unauthenticated line, and the exit code says it was not verified.
+
+With --verify and a matching MAC the exit codes are the ones above (0, or 4); without --verify they are exactly as
+they always were, and nothing is verified. A key that is missing, empty or unreadable is exit 2.
 
 Diagnostics go to standard error through the `watcher` logger; --verbose turns on the detail.
 """
@@ -46,11 +53,16 @@ from .narrate import (
 )
 from .oath import enforce
 from .report import render
+from .verify import FIELD as MAC_FIELD
+from .verify import KeyUnavailable, Outcome, read_key
+from .verify import check as check_mac
 
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 #: The exit codes, by name. The docstring above and the README table list the same numbers.
 EXIT_OK, EXIT_INTERNAL, EXIT_USAGE, EXIT_NO_MODEL, EXIT_NOTHING_KEPT = 0, 1, 2, 3, 4
+#: Only with --verify: a MAC that does not match, and no MAC at all.
+EXIT_BAD_MAC, EXIT_UNAUTHENTICATED = 5, 6
 
 log = logging.getLogger("watcher")
 
@@ -89,6 +101,15 @@ def _parser() -> argparse.ArgumentParser:
     n.add_argument("--verbose", "-v", action="store_true", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
     n.add_argument("--no-model", action="store_true",
                    help="write the account from the record alone, deterministically, without a model")
+    n.add_argument("--verify", action="store_true",
+                   help="check the record's MAC (record_mac) with a key given by --key-file or --key-env. A record "
+                        "whose MAC does not match is not narrated (exit 5); one with no MAC is narrated as "
+                        "unauthenticated and exits 6. Without --verify nothing is verified")
+    n.add_argument("--key-file", type=Path, default=None, metavar="FILE",
+                   help="with --verify: a file that holds the key (surrounding whitespace is dropped)")
+    n.add_argument("--key-env", default=None, metavar="NAME",
+                   help="with --verify: the name of an environment variable that holds the key. The key itself is "
+                        "never taken from the command line")
     return p
 
 
@@ -210,11 +231,13 @@ def _deliver(text: str) -> str | None:
     return failure
 
 
-def write_account(evidence: Evidence, narrator: Narrator | None, model: str, effort: str) -> tuple[str, int]:
-    """The rendered account and the exit code: 0, or 4 when nothing survived the oath."""
+def write_account(evidence: Evidence, narrator: Narrator | None, model: str, effort: str,
+                  verified: bool = False) -> tuple[str, int]:
+    """The rendered account and the exit code: 0, or 4 when nothing survived the oath. `verified` is true only when
+    `--verify` found the record's MAC valid."""
     raw = narrate(evidence, narrator, model=model, effort=effort)
     enforced = enforce(raw, evidence.citations)
-    text = render(evidence, enforced, model=model, narrator_used=narrator is not None)
+    text = render(evidence, enforced, model=model, narrator_used=narrator is not None, verified=verified)
     return text, (EXIT_OK if enforced.kept else EXIT_NOTHING_KEPT)
 
 
@@ -225,10 +248,24 @@ def _refuse(message: str) -> int:
 
 
 def _narrate(args: argparse.Namespace, narrator: Narrator | None) -> int:
+    key: bytes | None = None
+    if args.verify:
+        try:
+            key = read_key(args.key_file, args.key_env)
+        except KeyUnavailable as err:
+            return _refuse(f"watcher: refused: --verify needs a key, and {err}")
+    elif args.key_file is not None or args.key_env is not None:
+        return _refuse("watcher: refused: --key-file and --key-env are for --verify; without it nothing is verified")
     try:
         evidence = load(args.record, args.target)
     except UnreadableRecord as err:
         return _refuse(f"watcher: {err}")
+    outcome = check_mac(evidence.run, key) if key is not None else None
+    if outcome is Outcome.MISMATCH:
+        # A record that fails its check is not narrated at all: an account of it would read as the record's own word.
+        print(f"watcher: refused: the {MAC_FIELD} of {args.record} does not match the key given, so the record was "
+              "changed after it was signed or was signed with another key. Nothing was narrated.", file=sys.stderr)
+        return EXIT_BAD_MAC
     recorded = recorded_target(evidence.run)
     if recorded is not None and args.target is not None and args.target.expanduser().resolve() != recorded:
         # Two answers to "which folder was governed": the record's and the caller's. Guarding either one alone
@@ -285,7 +322,8 @@ def _narrate(args: argparse.Namespace, narrator: Narrator | None) -> int:
             return EXIT_NO_MODEL
     log.debug("narrating with %s", f"model {args.model} at effort {args.effort}" if narrator else "the template")
     try:
-        text, code = write_account(evidence, narrator, args.model, args.effort)
+        text, code = write_account(evidence, narrator, args.model, args.effort,
+                                   verified=outcome is Outcome.VALID)
     except Refused as err:
         print(f"watcher: {err}. No account was written.", file=sys.stderr)
         return EXIT_NO_MODEL
@@ -309,6 +347,10 @@ def _narrate(args: argparse.Namespace, narrator: Narrator | None) -> int:
             return _refuse(f"watcher: cannot write {args.out}: {type(err).__name__}: {err}")
         print(f"watcher: account written to {args.out}" + (" (nothing survived the oath)" if code == 4 else ""),
               file=sys.stderr)
+    if outcome is Outcome.MISSING:
+        print(f"watcher: --verify: the record has no {MAC_FIELD}, so it is unauthenticated; nothing about it was "
+              "verified.", file=sys.stderr)
+        return EXIT_UNAUTHENTICATED
     return code
 
 
