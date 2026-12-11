@@ -77,7 +77,7 @@ def _say(line: str) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="watcher", description="The Watcher: sees every run, interferes with none.")
+    p = argparse.ArgumentParser(prog="watcher", description="The Watcher: narrates the record it is given.")
     p.add_argument("--version", action="version", version=f"watcher {__version__}")
     p.add_argument("--verbose", "-v", action="store_true", help="log diagnostics (what was read, what was dropped) "
                    "to standard error, and show the traceback of an internal error")
