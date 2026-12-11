@@ -1,4 +1,4 @@
-"""The Watcher: an AI entity that sees every run of the circuit and is sworn not to interfere.
+"""The Watcher: an AI entity, released from the circuit, that narrates a Warden run record it is given.
 
 It reads the record Warden writes at the end of a run and tells a person what happened, in
 plain words. It has no authority. Warden, the Judge, Ghost Tools, SWIZZLE and the seats have no
