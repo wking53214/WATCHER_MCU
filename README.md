@@ -44,7 +44,7 @@ named below and install both in one command, which is what the CI jobs do (`pip 
 
 ```
 git clone https://github.com/wking53214/WARDEN
-git -C WARDEN checkout 6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576
+git -C WARDEN checkout 249966e0e30d610f770516cb9dfa4462d9f834ea
 pip install -e . ./WARDEN
 pip check
 ```
@@ -58,8 +58,8 @@ against the installed 3.0.0 with no change to the Watcher's code. Checked 2026-1
 https://github.com/wking53214/CNS.
 
 CI runs the end-to-end job and the co-install job against Warden 1.0.0 (tagged v1.0.0) at commit
-`6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576` (the tested set; it may be one or more
-commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). That Warden commit pins the same CNS (`v4.2.0`, `670246f`), so both jobs
+`249966e0e30d610f770516cb9dfa4462d9f834ea` (the tested set; it may be one or more
+commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). On 2026-12-10 the pin moved from `6e1d02b` to `249966e`, the head of WARDEN's `main` after its pull request #98 (the opt-in record MAC; the package version is still 1.0.0 and the CNS pin is still `v4.4.0`, so the end-to-end job now runs a Warden that can sign records). That Warden commit pins the same CNS (`v4.2.0`, `670246f`), so both jobs
 install the Watcher and Warden together with full dependency resolution, then run `pip check`; exactly one CNS is
 installed, the pinned one. To bump Warden, change the commit in both jobs of
 `.github/workflows/tests.yml` and here; `tests/test_pins.py` fails if they disagree.
