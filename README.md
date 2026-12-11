@@ -9,7 +9,15 @@ for a person. It can use a Claude model through the official SDK, or write the a
 It has no authority: nothing in the circuit reads what it writes, and every sentence it keeps cites a measurement in the
 record by id, or is dropped before anyone reads it.
 
-**Status: released from the circuit (2026-10-29).** The Watcher narrates a Warden run record. It was never a seat of the circuit Warden runs (Warden has no Watcher seat and no concept of one, its manifest rule releases only `drafter` and `burnish`, and CNS's `contracts/warden-stack.json` does not name it; the header comment of `contracts/install-stack.txt` mentions it only to say that it is released and not installed), and the owner has released it from the circuit's roster. The Watcher was never a seat, so the release took it off the roster (the list of repositories the circuit is described as having) and changed nothing in the circuit Warden runs. Nothing about the Watcher was removed: the code, the tests, the history and the CI are intact, and the Watcher still works on its own as described below. The reason, with the evidence: nothing in the circuit reads what it writes. What remains usable on its own: `watcher narrate` on any run record. The Watcher is not a seat and was never one; the circuit is five repositories (ghost_tools, SWIZZLE, ASSAY, JUDGE and WARDEN), and CNS's `docs/RELEASED_SEATS.md` says the Watcher is not a Warden seat. The Watcher is free to be reborn elsewhere; that is the owner's intent, not a plan or a promise.
+**Status: released from the circuit (2026-10-29).** The Watcher narrates a Warden run record.
+
+It was never a seat of the circuit Warden runs (Warden has no Watcher seat and no concept of one, its manifest rule releases only `drafter` and `burnish`, and CNS's `contracts/warden-stack.json` does not name it; the header comment of `contracts/install-stack.txt` mentions it only to say that it is released and not installed), and the owner has released it from the circuit's roster.
+
+The Watcher was never a seat, so the release took it off the roster (the list of repositories the circuit is described as having) and changed nothing in the circuit Warden runs. Nothing about the Watcher was removed: the code, the tests, the history and the CI are intact, and the Watcher still works on its own as described below.
+
+The reason, with the evidence: nothing in the circuit reads what it writes. What remains usable on its own: `watcher narrate` on any run record.
+
+The Watcher is not a seat and was never one; the circuit is five repositories (ghost_tools, SWIZZLE, ASSAY, JUDGE and WARDEN), and CNS's `docs/RELEASED_SEATS.md` says the Watcher is not a Warden seat. The Watcher is free to be reborn elsewhere; that is the owner's intent, not a plan or a promise.
 
 Version `0.3.17` (reads `cns.run/1`). Apache-2.0. Copyright 2026 William N. King.
 
@@ -34,6 +42,7 @@ git clone https://github.com/wking53214/WATCHER_MCU
 cd WATCHER_MCU
 python -m venv .venv && . .venv/bin/activate
 pip install -e .                 # add '.[dev]' to get pytest, ruff and mypy
+watcher narrate tests/fixtures/swizzle_joined_run.json --no-model   # a first try on a saved record in this repository
 watcher narrate run.json --no-model                  # the template account on standard output, no model, no credentials
 watcher narrate run.json --out account.md            # an account written by a model (needs credentials, see below)
 watcher --verbose narrate run.json --no-model        # diagnostics on standard error
@@ -59,7 +68,7 @@ https://github.com/wking53214/CNS.
 
 CI runs the end-to-end job and the co-install job against Warden 1.0.0 (tagged v1.0.0) at commit
 `249966e0e30d610f770516cb9dfa4462d9f834ea` (the tested set; it may be one or more
-commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). On 2026-12-10 the pin moved from `6e1d02b` to `249966e`, the head of WARDEN's `main` after its pull request #98 (the opt-in record MAC; the package version is still 1.0.0 and the CNS pin is still `v4.4.0`, so the end-to-end job now runs a Warden that can sign records). That Warden commit pins the same CNS (`v4.2.0`, `670246f`), so both jobs
+commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). On 2026-11-30 it moved to `74082ab` (CNS `v4.3.0`), on 2026-12-01 to `6e1d02b`, and on 2026-12-10 from `6e1d02b` to `249966e`, the head of WARDEN's `main` after its pull request #98 (the opt-in record MAC; the package version is still 1.0.0 and the CNS pin is still `v4.4.0`, so the end-to-end job now runs a Warden that can sign records). That Warden commit pins the same CNS as the Watcher (`v4.4.0`, `3c33217`), so both jobs
 install the Watcher and Warden together with full dependency resolution, then run `pip check`; exactly one CNS is
 installed, the pinned one. To bump Warden, change the commit in both jobs of
 `.github/workflows/tests.yml` and here; `tests/test_pins.py` fails if they disagree.
@@ -89,13 +98,16 @@ in part. The account is Markdown:
    decision, `[V]` the Judge's verdict, `[N7]` a note, `[C1]` a cycle, `[ghost-1b3766cb418b]` a
    finding, `[U]` the unmeasured list, `[G]` the scan summary, `[J3]` a checkout joined for Ghost,
    `[W]` what took part, `[CV]` the `converged` flag, `[PB]` `put_back`, `[FN]` `finished`, `[SS]`
-   `swizzle_sound`, `[D1]` a line of `drafter_skipped`, `[I1]` a line of `informational`.
+   `swizzle_sound`, `[D1]` a line of `drafter_skipped`, `[I1]` a line of `informational`, `[H]` `held_digest`
+   (quoted, not checked), `[K]` the ASSAY result, `[CT]` `contract`, `[AU]` `allow_uncommitted_instruments`,
+   `[A1]` an attack, `[P1]` a SWIZZLE proof. Under the heading and the recorded decision, before the kept sentences, every
+   account carries the fixed line "The run record is unauthenticated; its decision and digest were not verified."
 2. **Dropped by the oath.** Every sentence that was written and not kept, with its reason: cites
    nothing, cites what is not in the record, or claims a status of its own.
 3. **Citations used.** The ids the account cites, each with the text in the record it points at.
 4. **The oath.**
 
-The default model is the one `watcher narrate --help` shows. Credentials come from `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` or an `ant auth login` profile.
+The default model is the one `watcher narrate --help` shows. Credentials come from `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` or an `ant auth login` profile (for a profile, the Watcher checks only that `~/.config/anthropic` exists and is not empty, and leaves the rest to the SDK).
 Without any, `watcher` exits 3 and says so; `--no-model` writes the same shape of account from the
 record alone, deterministically. What it says about what was not done, from the record only: the
 `unmeasured` list as the record gives it (`[U]`); the checks in `ghost_scan.declined` (`[G]`), named, with the
@@ -250,7 +262,7 @@ Each line names the test file that shows it. The suite runs in the `check` CI jo
 - `tests/test_warden_e2e.py`: the real Warden writes a record (for a target that does not exist, and for a small git
   project run with no Drafter) and the Watcher narrates it; the installed Warden is the tested one; each of Warden's own
   standard sentences that the oath allows is still a string in Warden's source. It runs in the `warden-e2e` CI job and
-  was also run on 3.11, 3.12 and 3.13 against Warden 0.16.4 for 0.3.14 (the three pytest runs are recorded in this release's CHANGELOG entry). The `coinstall-warden` job checks that pip
+  was also run on 3.11, 3.12 and 3.13 against Warden 0.16.3 for 0.3.14 (the three pytest runs are recorded in the 0.3.14 CHANGELOG entry). The `coinstall-warden` job checks that pip
   resolves the Watcher and Warden together and that `pip check` is clean.
 - `tests/test_narrate_and_cli.py`: the model is shown the index and the oath only; what it writes is
   filtered and the filtering is shown; an emptied account is exit 4; the CLI refuses an `--out`
@@ -332,8 +344,8 @@ Each line names the test file that shows it. The suite runs in the `check` CI jo
   own sentences are excused by exact text: "Nothing was approved", "The run was stopped and nothing was
   approved", "The run is an ERROR and nothing was approved", "the held result cannot be applied safely",
   "Warden could not make a safe place for its lock and journal", "the lock file could not be opened safely"
-  (strings in Warden 0.16.5 at 84cb89b; `tests/test_warden_e2e.py` checks they are still in the installed
-  Warden). A new sentence of Warden's that grades or denies in other words is not covered until it is added.
+  (taken from Warden 0.16.5 at 84cb89b; `tests/test_warden_e2e.py` checks they are still in the installed
+  Warden, which CI pins to 1.0.0 at `249966e`). A new sentence of Warden's that grades or denies in other words is not covered until it is added.
   The disguises it does read through are listed above and tested. The citation requirement and the shown "dropped"
   appendix are the other defences; a reader should still check the cited text.
 - The real Warden is exercised in the end-to-end tests only through a record for a target that does not exist and a
@@ -343,7 +355,7 @@ Each line names the test file that shows it. The suite runs in the `check` CI jo
 - The cases where SWIZZLE's proofs failed (`swizzle_sound` false, a "3 FAILED" note) use real saved records with those
   fields set by hand. They are not from a real failing Warden run.
 - The end-to-end and co-install CI jobs run on Python 3.13 only. The end-to-end tests were run by hand on 3.11 and 3.12
-  for this release, which is not a CI result.
+  for 0.3.14 (recorded in its CHANGELOG entry), which is not a CI result; no later hand run is recorded.
 - Sentences with no citation are dropped by the oath, but nothing here shows that the template account reads well.
 - The generic port (`watcher/port.py`) has never made a live model call. Its tests use a narrator that is a fake, or
   the SDK narrator over a client that is a fake. That the real API accepts the call the port makes (a system prompt
