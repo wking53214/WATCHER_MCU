@@ -53,9 +53,9 @@ def test_every_ci_job_that_checks_out_warden_uses_one_full_commit_that_the_readm
     assert refs[0] in (ROOT / "STACK.md").read_text(encoding="utf-8")
 
 
-#: The tested Warden: Warden 1.0.0, tagged v1.0.0 (its warden/__init__.py says so here). Bump with the workflow.
-WARDEN_PIN = "249966e0e30d610f770516cb9dfa4462d9f834ea"
-WARDEN_VERSION = "1.0.0"
+#: The tested Warden: Warden 1.1.0, tagged v1.1.0 (its warden/__init__.py says so here). Bump with the workflow.
+WARDEN_PIN = "2a0de6da1a1c6e1bd4e4f2afbdc6d7ca4e418fcd"
+WARDEN_VERSION = "1.1.0"
 
 
 def test_the_pinned_warden_is_the_expected_commit_and_every_doc_names_its_version():
@@ -63,7 +63,7 @@ def test_the_pinned_warden_is_the_expected_commit_and_every_doc_names_its_versio
     assert refs == [WARDEN_PIN, WARDEN_PIN]
     for doc in ("README.md", "STACK.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
-        assert f"Warden {WARDEN_VERSION} (tagged v1.0.0) at commit" in " ".join(text.split()), doc
+        assert f"Warden {WARDEN_VERSION} (tagged v1.1.0) at commit" in " ".join(text.split()), doc
 
 
 def test_the_warden_jobs_resolve_dependencies_and_are_blocking():
