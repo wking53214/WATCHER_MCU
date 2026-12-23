@@ -53,7 +53,7 @@ named below and install both in one command, which is what the CI jobs do (`pip 
 
 ```
 git clone https://github.com/wking53214/WARDEN
-git -C WARDEN checkout 359e433b24e2d4bace6a00765c99bfcdf42b9cbe
+git -C WARDEN checkout 2911c4719c6559ef341c0613d1abdbcda4d88494
 pip install -e . ./WARDEN
 pip check
 ```
@@ -67,8 +67,8 @@ against the installed 3.0.0 with no change to the Watcher's code. Checked 2026-1
 https://github.com/wking53214/CNS.
 
 CI runs the end-to-end job and the co-install job against Warden 1.2.0 (tagged v1.2.0) at commit
-`359e433b24e2d4bace6a00765c99bfcdf42b9cbe` (the tested set; it may be one or more
-commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). On 2026-11-30 it moved to `74082ab` (CNS `v4.3.0`), on 2026-12-01 to `6e1d02b`, and on 2026-12-10 from `6e1d02b` to `249966e`, the head of WARDEN's `main` after its pull request #98 (the opt-in record MAC; the package version is still 1.0.0 and the CNS pin is still `v4.4.0`, so the end-to-end job now runs a Warden that can sign records). On 2026-12-14 it moved from `249966e` to `2a0de6d`, the commit the WARDEN tag `v1.1.0` points at (Warden 1.1.0; its CNS pin is still `v4.4.0`), so "tagged v1.1.0" is now the tag on this commit. On 2026-12-21 it moved from `2a0de6d` to `cfb7c72`, the commit the WARDEN tag `v1.2.0` points at (Warden 1.2.0, whose signed run record also covers the receipt's approver key fingerprint and final verdict; its CNS pin is still `v4.4.0`), so "tagged v1.2.0" was the tag on that commit. On 2026-12-23 it moved from `cfb7c72` to `359e433`, two commits after that tag, which moves Warden's own CNS pin to `v4.5.1` (still Warden 1.2.0), so read "tagged v1.2.0" as the version. That Warden commit pins the same CNS as the Watcher (`v4.5.1`, `37e336a`), so both jobs
+`2911c4719c6559ef341c0613d1abdbcda4d88494` (the tested set; it may be one or more
+commits behind WARDEN's branch head). Checked 2026-11-17: in the WARDEN repository the tag `v1.0.0` points at `0339c09`, the commit tested here before 2026-11-16. `26d8128` is 12 commits after it, the tag was not moved, and the package version at `26d8128` is still 1.0.0. So read "tagged v1.0.0" as the version, not as a tag on this commit; `tests/test_pins.py` requires the phrase as written. On 2026-11-28 the pin moved from `26d8128` to `a0a8e36`, the WARDEN commit whose ghost_tools pin uses CNS `v4.2.0` (its package version is still 1.0.0). On 2026-11-30 it moved to `74082ab` (CNS `v4.3.0`), on 2026-12-01 to `6e1d02b`, and on 2026-12-10 from `6e1d02b` to `249966e`, the head of WARDEN's `main` after its pull request #98 (the opt-in record MAC; the package version is still 1.0.0 and the CNS pin is still `v4.4.0`, so the end-to-end job now runs a Warden that can sign records). On 2026-12-14 it moved from `249966e` to `2a0de6d`, the commit the WARDEN tag `v1.1.0` points at (Warden 1.1.0; its CNS pin is still `v4.4.0`), so "tagged v1.1.0" is now the tag on this commit. On 2026-12-21 it moved from `2a0de6d` to `cfb7c72`, the commit the WARDEN tag `v1.2.0` points at (Warden 1.2.0, whose signed run record also covers the receipt's approver key fingerprint and final verdict; its CNS pin is still `v4.4.0`), so "tagged v1.2.0" was the tag on that commit. On 2026-12-23 it moved from `cfb7c72` to `2911c47`, three commits after that tag, which moves Warden's own CNS pin to `v4.5.1` (still Warden 1.2.0), so read "tagged v1.2.0" as the version. That Warden commit pins the same CNS as the Watcher (`v4.5.1`, `37e336a`), so both jobs
 install the Watcher and Warden together with full dependency resolution, then run `pip check`; exactly one CNS is
 installed, the pinned one. To bump Warden, change the commit in both jobs of
 `.github/workflows/tests.yml` and here; `tests/test_pins.py` fails if they disagree.
@@ -345,7 +345,7 @@ Each line names the test file that shows it. The suite runs in the `check` CI jo
   approved", "The run is an ERROR and nothing was approved", "the held result cannot be applied safely",
   "Warden could not make a safe place for its lock and journal", "the lock file could not be opened safely"
   (taken from Warden 0.16.5 at 84cb89b; `tests/test_warden_e2e.py` checks they are still in the installed
-  Warden, which CI pins to 1.2.0 at `359e433`). A new sentence of Warden's that grades or denies in other words is not covered until it is added.
+  Warden, which CI pins to 1.2.0 at `2911c47`). A new sentence of Warden's that grades or denies in other words is not covered until it is added.
   The disguises it does read through are listed above and tested. The citation requirement and the shown "dropped"
   appendix are the other defences; a reader should still check the cited text.
 - The real Warden is exercised in the end-to-end tests only through a record for a target that does not exist and a
