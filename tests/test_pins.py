@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PIN = re.compile(r"cns @ git\+https://github\.com/wking53214/CNS\.git@(v\d+\.\d+\.\d+)\"\]")
-#: The commit the tag v4.5.1 points at (a lightweight tag; git ls-remote ... 'refs/tags/v4.5.1').
+#: The commit the tag v5.0.0 points at (a lightweight tag; git ls-remote ... 'refs/tags/v5.0.0').
 #: The installed CNS must be this commit.
-CNS_COMMIT = "37e336a9ce82f34c26e4e4d7d9ae9666596b5604"
+CNS_COMMIT = "728eda653956865dd3032104d355780191fae8de"
 
 
 def _declared() -> tuple[str, str]:
@@ -23,10 +23,10 @@ def _declared() -> tuple[str, str]:
 
 def test_cns_is_pinned_by_its_release_tag():
     sha, tag = _declared()
-    assert tag == "v4.5.1" and len(sha) == 40
-    assert sha == "37e336a9ce82f34c26e4e4d7d9ae9666596b5604"
+    assert tag == "v5.0.0" and len(sha) == 40
+    assert sha == "728eda653956865dd3032104d355780191fae8de"
     deps = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
-    assert "cns @ git+https://github.com/wking53214/CNS.git@v4.5.1" in deps
+    assert "cns @ git+https://github.com/wking53214/CNS.git@v5.0.0" in deps
 
 
 def test_the_installed_cns_is_the_pinned_one():
@@ -53,9 +53,9 @@ def test_every_ci_job_that_checks_out_warden_uses_one_full_commit_that_the_readm
     assert refs[0] in (ROOT / "STACK.md").read_text(encoding="utf-8")
 
 
-#: The tested Warden: Warden 1.3.0, tagged v1.3.0 (its warden/__init__.py says so here). Bump with the workflow.
-WARDEN_PIN = "1a2bd3bc3646b987da368d8a4f03d2fc0716d1e5"
-WARDEN_VERSION = "1.3.0"
+#: The tested Warden: Warden 1.4.1, tagged v1.4.1 (its warden/__init__.py says so here). Bump with the workflow.
+WARDEN_PIN = "b5f2b99f9e6cdc471cb4582964f5ea1dc63bbabf"
+WARDEN_VERSION = "1.4.1"
 
 
 def test_the_pinned_warden_is_the_expected_commit_and_every_doc_names_its_version():
@@ -63,7 +63,7 @@ def test_the_pinned_warden_is_the_expected_commit_and_every_doc_names_its_versio
     assert refs == [WARDEN_PIN, WARDEN_PIN]
     for doc in ("README.md", "STACK.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
-        assert f"Warden {WARDEN_VERSION} (tagged v1.3.0) at commit" in " ".join(text.split()), doc
+        assert f"Warden {WARDEN_VERSION} (tagged v1.4.1) at commit" in " ".join(text.split()), doc
 
 
 def test_the_warden_jobs_resolve_dependencies_and_are_blocking():
