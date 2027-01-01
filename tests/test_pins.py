@@ -54,7 +54,7 @@ def test_every_ci_job_that_checks_out_warden_uses_one_full_commit_that_the_readm
 
 
 #: The tested Warden: Warden 1.4.1, tagged v1.4.1 (its warden/__init__.py says so here). Bump with the workflow.
-WARDEN_PIN = "b5f2b99f9e6cdc471cb4582964f5ea1dc63bbabf"
+WARDEN_PIN = "e777d6504f966604eea4fc1077a526567736250b"
 WARDEN_VERSION = "1.4.1"
 
 
